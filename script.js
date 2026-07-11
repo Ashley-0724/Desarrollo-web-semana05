@@ -1,4 +1,7 @@
-// Obtener elementos del formulario
+// =======================
+// OBTENER ELEMENTOS DEL FORMULARIO
+// =======================
+
 const formulario = document.getElementById("formRegistro");
 const nombre = document.getElementById("nombreRegistro");
 const descripcion = document.getElementById("descripcion");
@@ -11,10 +14,15 @@ const errorNombre = document.getElementById("errorNombre");
 const errorDescripcion = document.getElementById("errorDescripcion");
 const errorTipo = document.getElementById("errorTipo");
 
-let totalRegistros = 0;
+// =======================
+// ARREGLO DE SOLICITUDES
+// (Preparado para Flask)
+// =======================
+
+let solicitudes = [];
 
 // =======================
-// FUNCIONES DE VALIDACIÓN
+// VALIDACIONES
 // =======================
 
 function validarNombre() {
@@ -24,7 +32,8 @@ function validarNombre() {
         nombre.classList.add("is-invalid");
         nombre.classList.remove("is-valid");
 
-        errorNombre.textContent = "El nombre debe tener mínimo 3 caracteres.";
+        errorNombre.textContent =
+            "El nombre debe tener mínimo 3 caracteres.";
 
         return false;
     }
@@ -44,7 +53,8 @@ function validarDescripcion() {
         descripcion.classList.add("is-invalid");
         descripcion.classList.remove("is-valid");
 
-        errorDescripcion.textContent = "La descripción debe tener mínimo 10 caracteres.";
+        errorDescripcion.textContent =
+            "La descripción debe tener mínimo 10 caracteres.";
 
         return false;
     }
@@ -64,7 +74,8 @@ function validarTipo() {
         tipo.classList.add("is-invalid");
         tipo.classList.remove("is-valid");
 
-        errorTipo.textContent = "Seleccione un tipo.";
+        errorTipo.textContent =
+            "Seleccione un tipo.";
 
         return false;
     }
@@ -91,7 +102,82 @@ tipo.addEventListener("change", validarTipo);
 tipo.addEventListener("blur", validarTipo);
 
 // =======================
-// ENVÍO DEL FORMULARIO
+// RENDERIZAR SOLICITUDES
+// =======================
+
+function renderizarSolicitudes() {
+
+    lista.innerHTML = "";
+
+    // Condición solicitada
+    if (solicitudes.length === 0) {
+
+        lista.innerHTML = `
+            <div class="alert alert-warning">
+                No existen solicitudes registradas.
+            </div>
+        `;
+
+        contador.textContent = 0;
+
+        return;
+    }
+
+    // Estructura repetitiva
+    solicitudes.forEach((solicitud, indice) => {
+
+        lista.innerHTML += `
+            <div class="card mt-3 shadow">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        ${solicitud.nombre}
+                    </h5>
+
+                    <p>
+                        <strong>Descripción:</strong>
+                        ${solicitud.descripcion}
+                    </p>
+
+                    <p>
+                        <strong>Tipo:</strong>
+                        ${solicitud.tipo}
+                    </p>
+
+                    <button
+                        class="btn btn-danger"
+                        onclick="eliminarSolicitud(${indice})">
+
+                        Eliminar
+
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+    });
+
+    contador.textContent = solicitudes.length;
+
+}
+
+// =======================
+// ELIMINAR REGISTRO
+// =======================
+
+function eliminarSolicitud(indice) {
+
+    solicitudes.splice(indice, 1);
+
+    renderizarSolicitudes();
+
+}
+
+// =======================
+// REGISTRAR SOLICITUD
 // =======================
 
 formulario.addEventListener("submit", function (e) {
@@ -115,43 +201,22 @@ formulario.addEventListener("submit", function (e) {
 
     mensaje.innerHTML = "";
 
-    // Crear tarjeta
-    const tarjeta = document.createElement("div");
-    tarjeta.className = "card mt-3 shadow";
+    // Crear objeto
+    const nuevaSolicitud = {
 
-    const cuerpo = document.createElement("div");
-    cuerpo.className = "card-body";
+        nombre: nombre.value,
 
-    cuerpo.innerHTML = `
-        <h5 class="card-title">${nombre.value}</h5>
-        <p><strong>Descripción:</strong> ${descripcion.value}</p>
-        <p><strong>Tipo:</strong> ${tipo.value}</p>
-    `;
+        descripcion: descripcion.value,
 
-    // Botón eliminar
-    const botonEliminar = document.createElement("button");
-    botonEliminar.textContent = "Eliminar";
-    botonEliminar.className = "btn btn-danger mt-2";
+        tipo: tipo.value
 
-    botonEliminar.addEventListener("click", function () {
+    };
 
-        tarjeta.remove();
+    // Guardar en el arreglo
+    solicitudes.push(nuevaSolicitud);
 
-        totalRegistros--;
-
-        contador.textContent = totalRegistros;
-
-    });
-
-    cuerpo.appendChild(botonEliminar);
-
-    tarjeta.appendChild(cuerpo);
-
-    lista.appendChild(tarjeta);
-
-    totalRegistros++;
-
-    contador.textContent = totalRegistros;
+    // Mostrar datos
+    renderizarSolicitudes();
 
     formulario.reset();
 
@@ -166,3 +231,6 @@ formulario.addEventListener("submit", function (e) {
     `;
 
 });
+
+// Mostrar mensaje inicial
+renderizarSolicitudes();
