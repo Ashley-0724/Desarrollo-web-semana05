@@ -132,6 +132,14 @@ footer p {
     border-radius: 8px;
 }
 
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
 /* Separación del título del footer */
 
 footer h5 {
@@ -165,4 +173,8 @@ footer h5 {
         font-size: 0.9rem;
     }
 
+}
+
+.modal-content {
+    border-radius: 15px;
 }

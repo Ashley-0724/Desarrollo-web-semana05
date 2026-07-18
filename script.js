@@ -7,6 +7,7 @@ const nombre = document.getElementById("nombreRegistro");
 const descripcion = document.getElementById("descripcion");
 const tipo = document.getElementById("tipo");
 const mensaje = document.getElementById("mensajeRegistro");
+const spinner = document.getElementById("spinnerCarga");
 const lista = document.getElementById("lista");
 const contador = document.getElementById("contador");
 
@@ -190,24 +191,24 @@ formulario.addEventListener("submit", function (e) {
 
     if (!nombreValido || !descripcionValida || !tipoValido) {
 
-        mensaje.innerHTML = `
-            <div class="alert alert-danger">
-                Corrija los errores antes de registrar.
-            </div>
-        `;
+        mensaje.className = "alert alert-danger mt-3";
+        mensaje.textContent = "Corrija los errores antes de registrar.";
+        mensaje.classList.remove("d-none");
 
         return;
     }
 
-    mensaje.innerHTML = "";
+    mensaje.classList.add("d-none");
+
+    spinner.classList.remove("d-none");
+
+    setTimeout(() => {
 
     // Crear objeto
     const nuevaSolicitud = {
 
         nombre: nombre.value,
-
         descripcion: descripcion.value,
-
         tipo: tipo.value
 
     };
@@ -224,11 +225,15 @@ formulario.addEventListener("submit", function (e) {
     descripcion.classList.remove("is-valid");
     tipo.classList.remove("is-valid");
 
-    mensaje.innerHTML = `
-        <div class="alert alert-success">
-            Registro agregado correctamente.
-        </div>
-    `;
+    // Ocultar spinner
+    spinner.classList.add("d-none");
+
+    // Mostrar mensaje de éxito
+    mensaje.className = "alert alert-success mt-3";
+    mensaje.textContent = "Registro agregado correctamente.";
+    mensaje.classList.remove("d-none");
+
+}, 2000);
 
 });
 

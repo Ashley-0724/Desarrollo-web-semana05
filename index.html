@@ -316,11 +316,23 @@ Registrar
 
 </button>
 
+<div id="spinnerCarga" class="text-center mt-3 d-none">
+
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+    </div>
+
+    <p class="mt-2">Procesando solicitud...</p>
+
+</div>
+
 </form>
 
 <div
 id="mensajeRegistro"
-class="mt-3">
+class="alert alert-success mt-3 d-none"
+role="alert">
+Solicitud registrada correctamente.
 </div>
 
 <h4 class="mt-4">
@@ -340,9 +352,93 @@ Total:
 
 </p>
 
+<div class="text-center mt-4">
+
+    <button
+        type="button"
+        class="btn btn-info"
+        data-bs-toggle="modal"
+        data-bs-target="#modalProyecto">
+
+        Información del Proyecto
+
+    </button>
+
+</div>
+
 </section>
 
 <!-- FUTURA PLANTILLA: footer.html -->
+
+<!-- Modal Bootstrap -->
+
+<div
+class="modal fade"
+id="modalProyecto"
+tabindex="-1"
+aria-labelledby="modalProyectoLabel"
+aria-hidden="true">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+
+                <h5
+                class="modal-title"
+                id="modalProyectoLabel">
+
+                Proyecto Integrador
+
+                </h5>
+
+                <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+
+                    Este proyecto fue desarrollado para la asignatura
+                    <strong>Desarrollo de Aplicaciones Web</strong>
+                    utilizando HTML5, CSS3, JavaScript y Bootstrap.
+
+                </p>
+
+                <p>
+
+                    Durante el desarrollo se aplicaron validaciones dinámicas,
+                    renderizado de datos, componentes responsivos y buenas
+                    prácticas de diseño web.
+
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+
+                Cerrar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
  
 <footer class="bg-dark text-white text-center py-4 mt-5">
 
