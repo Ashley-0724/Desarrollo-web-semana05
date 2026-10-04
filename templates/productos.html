@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Productos - Desarrollo Web{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4">Productos</h2>
+    <div class="text-center mb-4">
+    <a href="{{ url_for('nuevo_producto') }}" class="btn btn-primary">
+        Registrar producto
+    </a>
+</div>
+    <h5 class="text-center text-primary">
+    {{ nombre_sistema }}
+</h5>
+
+    <p class="text-center mb-5">
+        Lista de productos disponibles en el sistema.
+    </p>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped table-hover align-middle">
+
+        <thead class="table-primary">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for producto in productos %}
+
+            <tr>
+
+                <td>{{ producto.id_producto }}</td>
+
+                <td>
+                    {{ producto.nombre|upper }}
+                </td>
+
+                <td>
+                    ${{ producto.precio }}
+                </td>
+
+                <td>
+                    {{ producto.stock }}
+                </td>
+
+                <td>
+
+                    {% if producto.stock > 0 %}
+
+                        <span class="badge bg-success">
+                            Disponible
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-danger">
+                            Agotado
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td class="text-center">
+
+    <a href="{{ url_for('editar_producto', id=producto.id_producto) }}"
+       class="btn btn-warning btn-sm">
+        Editar
+    </a>
+
+    <form action="{{ url_for('eliminar_producto', id=producto.id_producto) }}"
+          method="POST"
+          class="d-inline">
+
+        <button type="submit" class="btn btn-danger btn-sm">
+            Eliminar
+        </button>
+
+    </form>
+
+</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+{% endblock %}

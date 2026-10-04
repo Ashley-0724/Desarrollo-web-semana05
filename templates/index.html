@@ -1,0 +1,491 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Desarrollo Web{% endblock %}
+
+{% block content %}
+
+<section id="inicio" class="container text-center py-5">
+
+    <h2 class="display-5 fw-bold text-primary">
+        Bienvenido
+    </h2>
+
+    <p class="lead">
+        Bienvenido al proyecto "Aprendizaje y Desarrollo de Aplicaciones Web".
+        Este sitio web tiene como propósito presentar los fundamentos del
+        desarrollo de aplicaciones web utilizando HTML5, CSS3 y Bootstrap.
+        Aquí encontrarás información sobre el proyecto, los servicios
+        relacionados con el desarrollo web, recursos multimedia y datos de contacto.
+    </p>
+
+    <a href="#servicios" class="btn btn-primary btn-lg">
+        Ver Servicios
+    </a>
+
+</section>
+
+
+<section id="quienes-somos" class="container py-5">
+
+    <h2 class="text-center text-primary mb-4">
+        Quiénes Somos
+    </h2>
+
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+
+            <p>
+                El proyecto "Aprendizaje y Desarrollo de Aplicaciones Web"
+                tiene como objetivo fortalecer los conocimientos sobre el
+                diseño y creación de sitios web utilizando HTML5, CSS y Bootstrap.
+                Durante el desarrollo del proyecto se aplican etiquetas semánticas,
+                estructuras organizadas y elementos multimedia para construir
+                páginas modernas, funcionales y fáciles de navegar.
+            </p>
+
+            <p>
+                Además, se busca comprender la importancia de una correcta
+                organización del contenido, mejorar las habilidades de programación
+                y fomentar la creatividad en el desarrollo de aplicaciones web.
+            </p>
+
+        </div>
+
+        <div class="col-md-6 text-center">
+
+            <img src="{{ url_for('static', filename='img/images.jfif') }}"
+                 class="img-fluid rounded shadow"
+                 alt="Desarrollo de aplicaciones web">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="servicios" class="container py-5">
+
+    <h2 class="text-center text-primary mb-4">
+        Servicios
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">
+                        Diseño Web
+                    </h5>
+
+                    <p class="card-text">
+                        Creación de páginas web modernas y atractivas
+                        utilizando HTML5, CSS3 y Bootstrap.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">
+                        Contenido Multimedia
+                    </h5>
+
+                    <p class="card-text">
+                        Integración de imágenes, videos y otros recursos
+                        multimedia para mejorar la experiencia del usuario.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">
+                        Mantenimiento
+                    </h5>
+
+                    <p class="card-text">
+                        Actualización y mantenimiento de sitios web para
+                        garantizar su correcto funcionamiento.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="video" class="container py-5">
+
+    <h2 class="text-center text-primary mb-4">
+        Video Informativo
+    </h2>
+
+    <div class="ratio ratio-16x9">
+
+        <iframe
+            src="https://www.youtube.com/embed/mNbnV3aN3KA?si=kNyF0tLNgeYJmIHy"
+            title="Aprende HTML en 15 minutos"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+</section>
+
+
+<aside class="container py-4">
+
+    <div class="alert alert-info">
+
+        <h4>Información adicional</h4>
+
+        <p>
+            Horario de atención: lunes a viernes de 08:00 a 17:00.
+        </p>
+
+        <p>
+            Promoción: asesoría gratuita para proyectos web durante el primer mes.
+        </p>
+
+    </div>
+
+</aside>
+
+
+<section id="contacto" class="container py-5">
+
+    <h2 class="text-center text-primary mb-4">
+        Contacto
+    </h2>
+
+    <form>
+
+        <div class="mb-3">
+
+            <label for="nombre" class="form-label">
+                Nombre
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                id="nombre"
+                placeholder="Ingrese su nombre">
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label for="correo" class="form-label">
+                Correo electrónico
+            </label>
+
+            <input
+                type="email"
+                class="form-control"
+                id="correo"
+                placeholder="Ingrese su correo">
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label for="mensaje" class="form-label">
+                Mensaje
+            </label>
+
+            <textarea
+                class="form-control"
+                id="mensaje"
+                rows="4"
+                placeholder="Escriba su mensaje"></textarea>
+
+        </div>
+
+
+        <button type="submit" class="btn btn-primary">
+            Enviar
+        </button>
+
+    </form>
+
+
+    <hr class="my-4">
+
+
+    <h4>
+        Síguenos en nuestras redes sociales
+    </h4>
+
+    <a href="https://www.facebook.com"
+       target="_blank"
+       class="btn btn-primary me-2">
+        Facebook
+    </a>
+
+    <a href="https://www.instagram.com"
+       target="_blank"
+       class="btn btn-danger me-2">
+        Instagram
+    </a>
+
+    <a href="https://www.youtube.com"
+       target="_blank"
+       class="btn btn-danger">
+        YouTube
+    </a>
+
+</section>
+
+
+<section class="container my-5">
+
+    <h2 class="text-center mb-4">
+        Registro de Solicitudes
+    </h2>
+
+    <form id="formRegistro">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Nombre
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                id="nombreRegistro">
+
+            <div id="errorNombre"
+                 class="invalid-feedback"></div>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Descripción
+            </label>
+
+            <textarea
+                class="form-control"
+                id="descripcion"></textarea>
+
+            <div id="errorDescripcion"
+                 class="invalid-feedback"></div>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Tipo
+            </label>
+
+            <select
+                class="form-select"
+                id="tipo">
+
+                <option value="">
+                    Seleccione
+                </option>
+
+                <option>
+                    Información
+                </option>
+
+                <option>
+                    Consulta
+                </option>
+
+                <option>
+                    Sugerencia
+                </option>
+
+            </select>
+
+            <div id="errorTipo"
+                 class="invalid-feedback"></div>
+
+        </div>
+
+
+        <button
+            class="btn btn-success"
+            type="submit">
+
+            Registrar
+
+        </button>
+
+
+        <div
+            id="spinnerCarga"
+            class="text-center mt-3 d-none">
+
+            <div
+                class="spinner-border text-primary"
+                role="status">
+
+                <span class="visually-hidden">
+                    Cargando...
+                </span>
+
+            </div>
+
+            <p class="mt-2">
+                Procesando solicitud...
+            </p>
+
+        </div>
+
+    </form>
+
+
+    <div
+        id="mensajeRegistro"
+        class="alert alert-success mt-3 d-none"
+        role="alert">
+
+        Solicitud registrada correctamente.
+
+    </div>
+
+
+    <h4 class="mt-4">
+        Solicitudes Registradas
+    </h4>
+
+    <div id="lista"></div>
+
+
+    <p class="mt-3">
+
+        Total:
+        <span id="contador">
+            0
+        </span>
+
+    </p>
+
+
+    <div class="text-center mt-4">
+
+        <button
+            type="button"
+            class="btn btn-info"
+            data-bs-toggle="modal"
+            data-bs-target="#modalProyecto">
+
+            Información del Proyecto
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Modal Bootstrap -->
+
+<div
+    class="modal fade"
+    id="modalProyecto"
+    tabindex="-1"
+    aria-labelledby="modalProyectoLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+
+                <h5
+                    class="modal-title"
+                    id="modalProyectoLabel">
+
+                    Proyecto Integrador
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <p>
+                    Este proyecto fue desarrollado para la asignatura
+                    <strong>Desarrollo de Aplicaciones Web</strong>
+                    utilizando HTML5, CSS3, JavaScript y Bootstrap.
+                </p>
+
+                <p>
+                    Durante el desarrollo se aplicaron validaciones dinámicas,
+                    renderizado de datos, componentes responsivos y buenas
+                    prácticas de diseño web.
+                </p>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cerrar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

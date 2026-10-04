@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Factura - Desarrollo Web{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4">Registrar Factura</h2>
+
+    <form method="POST" class="mx-auto" style="max-width: 600px;">
+
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.numero.label(class="form-label") }}
+            {{ form.numero(class="form-control") }}
+
+            {% for error in form.numero.errors %}
+                <div class="text-danger mt-1">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.cliente.label(class="form-label") }}
+            {{ form.cliente(class="form-control") }}
+
+            {% for error in form.cliente.errors %}
+                <div class="text-danger mt-1">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.fecha.label(class="form-label") }}
+            {{ form.fecha(class="form-control") }}
+
+            {% for error in form.fecha.errors %}
+                <div class="text-danger mt-1">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.total.label(class="form-label") }}
+            {{ form.total(class="form-control") }}
+
+            {% for error in form.total.errors %}
+                <div class="text-danger mt-1">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.estado.label(class="form-label") }}
+            {{ form.estado(class="form-control") }}
+
+            {% for error in form.estado.errors %}
+                <div class="text-danger mt-1">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center">
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+
+    </form>
+
+    {% if mensaje %}
+        <div class="alert alert-success text-center mt-4">
+            {{ mensaje }}
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Proveedores - Desarrollo Web{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4">Proveedores</h2>
+
+    <div class="text-center mb-4">
+        <a href="{{ url_for('nuevo_proveedor') }}" class="btn btn-primary">
+            Registrar proveedor
+        </a>
+    </div>
+
+    <p class="text-center mb-5">
+        Información de los proveedores registrados en el sistema.
+    </p>
+
+    <div class="row g-4">
+
+        {% for proveedor in proveedores %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">
+                        {{ proveedor.nombre }}
+                    </h5>
+
+                    <p class="card-text">
+                        Teléfono: {{ proveedor.telefono }}
+                    </p>
+
+                    <p class="card-text">
+                        Correo: {{ proveedor.correo }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
